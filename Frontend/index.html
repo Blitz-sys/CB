@@ -5,51 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <link rel="stylesheet" href="style.css">
-    <style>
-        #darkModeButton {
-            border-radius: 50%;
-            width: clamp(2rem, 5vw, 2.5rem);
-            height: clamp(2rem, 5vw, 2.5rem);
-            position: absolute;
-            top: clamp(0.5rem, 1.5vw, 0.625rem);
-            right: -0.313rem;
-            font-size: clamp(0.438rem, 1vw, 0.531rem);
-        }
-        #loginButton {
-            position: absolute;
-            height: clamp(3rem, 8vw, 3.75rem);
-            width: clamp(3rem, 8vw, 3.75rem);
-            top: clamp(0.5rem, 1.5vw, 0.625rem);
-            left: clamp(0.25rem, 1vw, 0.313rem);
-            font-size: clamp(0.438rem, 1vw, 0.563rem);
-        }
-        .anchor-styles a {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-decoration: none;
-        border-width: 2px;
-        border-style: solid;
-        border-color: dimgrey;
-        cursor: pointer;
-        color: inherit;
-        font-size: clamp(1rem, 2.5vw, 1.25rem);
-        width: clamp(12.5rem, 50vw, 18.75rem);
-        margin-bottom: clamp(0.5rem, 1vw, 0.625rem);
-        background-color: whitesmoke;
-        margin-left: auto;
-        margin-right: auto;
-        }
-        html#dark-mode #loginButton,
-        html#dark-mode #darkModeButton {
-        background-color: #0c0105;
-        color: ghostwhite;
-        }
-        html#dark-mode .anchor-styles a {
-            background-color: #0c0105;
-        }
-    </style>
+    <link rel="stylesheet" href="index.css" data-parcel-inline>
     <script src="script.js" defer></script>
+    <script type="module">
+      document.getElementById("darkModeButton").addEventListener("click", () => {
+        localStorage.setItem("darkMode", !JSON.parse(localStorage.getItem("darkMode")))
+        location.reload()
+      })
+    </script>
 </head>
 <body>
     <button id="darkModeButton">Toggle Theme</button>
@@ -61,10 +24,8 @@
     <br>
     <h2>What would you like to do?</h2>
     <br>
-    <div class="anchor-styles">
         <a href="bases.html">Bases</a>
         <a href="armies.html">Armies</a>
         <a href="clans.html">Clans</a>
-    </div>
 </body>
 </html>

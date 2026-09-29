@@ -1,7 +1,7 @@
 const html = document.documentElement
 let darkModeState = JSON.parse(localStorage.getItem("darkMode"))
 function applyDarkMode() {
-  if (darkModeState) {
+  if (JSON.parse(localStorage.getItem("darkMode"))) {
     html.id = ("dark-mode")
   }
   else {
@@ -9,8 +9,3 @@ function applyDarkMode() {
   }
 }
 applyDarkMode()
-document.getElementById("darkModeButton").addEventListener("click", () => {
-  darkModeState = !darkModeState;
-  localStorage.setItem("darkMode", JSON.stringify(darkModeState))
-  applyDarkMode()
-})
