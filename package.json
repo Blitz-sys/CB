@@ -1,0 +1,16 @@
+{
+  "name": "clashbase",
+  "version": "0.1.0",
+  "private": true,
+  "source": "src/*.html",
+  "scripts": {
+    "dev": "bunx --silent live-server src --open=index.html",
+    "check": "biome check --write",
+    "lint": "biome lint",
+    "package": "bunx parcel build --public-url . --no-source-maps"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "live-server": "^1.2.2"
+  }
+}

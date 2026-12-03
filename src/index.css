@@ -1,0 +1,25 @@
+a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  border-width: 2px;
+  border-style: solid;
+  border-color: dimgrey;
+  cursor: pointer;
+  color: inherit;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  width: clamp(12.5rem, 50vw, 18.75rem);
+  margin-bottom: clamp(0.5rem, 1vw, 0.625rem);
+  background-color: whitesmoke;
+  margin-left: auto;
+  margin-right: auto;
+}
+html.darkmode #loginButton,
+html.darkmode #darkModeButton {
+  background-color: #0c0105;
+  color: ghostwhite;
+}
+html.darkmode a {
+  background-color: #0c0105;
+}

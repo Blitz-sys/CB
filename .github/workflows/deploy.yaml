@@ -1,0 +1,53 @@
+name: Build & Deploy
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Build and Copy Assets
+        run: |
+          bun run package
+          echo "${{ secrets.INDEX }}" > "dist/${{ secrets.INDEX }}.txt"
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "dist"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-slim
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Submit to IndexNow
+        uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v1
+        with:
+          host: blitz-sys.github.io
+          api_key: ${{ secrets.INDEX }}
+          api_key_location: https://blitz-sys.github.io/ClashBase/${{ secrets.INDEX }}.txt
+          urls: |
+            https://blitz-sys.github.io/ClashBase/index.html
